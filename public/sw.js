@@ -6,7 +6,7 @@
 // Le cache est plafonné (MAX_ENTRIES) : les entrées les plus anciennes qui ne font pas partie du préchargement
 // sont supprimées, ce qui évite l'accumulation des anciens fichiers de l'application à chaque mise à jour du site.
 // Changer VERSION force la reconstruction complète du cache.
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = `7familles-${VERSION}`;
 const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, ""); // "" ou "/7familles"
 const PAGES = ["/", "/en/", "/regles/", "/en/rules/"];
@@ -35,6 +35,14 @@ self.addEventListener("install", (event) => {
       } catch {
         /* liste absente */
       }
+      // Seules les images de la langue visitée sont préchargées ; celles de l'autre langue le sont à l'usage
+      const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      const english = clients.some((c) => new URL(c.url).pathname.startsWith(BASE + "/en/"));
+      const french = !english || clients.some((c) => !new URL(c.url).pathname.startsWith(BASE + "/en/"));
+      files = files.filter((f) => {
+        if (/\/(thumbs|box)\/en\//.test(f)) return english;
+        return french || !/\/(thumbs|box)\//.test(f) || f.endsWith("/card-back.webp");
+      });
       // Par lots, pour ne pas saturer la connexion ; un fichier manquant ne bloque pas l'installation
       const todo = [...statics, ...files];
       for (let i = 0; i < todo.length; i += 8) {

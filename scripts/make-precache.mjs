@@ -15,7 +15,7 @@ const files = [
   ...list("cards/thumbs/en", [".webp"]),
   ...list("box", [".webp"]),
   ...list("box/en", [".webp"]),
-  ...list("logos", [".png"]),
+  ...list("logos", [".png"]).filter((f) => !f.endsWith("-hd.png")), // logo haute définition : impression seulement
   ...list("icons", [".png"]),
   ...list("fonts", [".ttf"]),
   "/cfbr-logo.png",

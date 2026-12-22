@@ -40,7 +40,7 @@ Variables d'environnement (toutes facultatives) :
 ## Mettre à jour les contenus
 
 - **Textes des cartes** : `data/cards.ts` (FR, généré par `scripts/apply-texts-v4.py`) et `data/en/*.ts` (EN). Après modification, regénérer l'audio :
-  `python scripts/generate-audio.py` (FR) et `python scripts/generate-audio-en.py` (EN) — seules les cartes dont le texte a changé sont refaites.
+  `python scripts/generate-audio.py` (FR) et `python scripts/generate-audio-en.py` (EN) — seules les cartes dont le texte a changé sont refaites. Puis réduire leur poids : `python scripts/compress-audio.py`.
 - **Quiz** : `data/quiz.ts` ; vérifier avec `node scripts/check-quiz.mjs` et `pnpm test`.
 - **Export Markdown pour relecture** : `node scripts/export-markdown.mjs` → `exports/7familles-FR.md` et `-EN.md`.
 - **Images des cartes anglaises** : `python scripts/translate-pdf-en.py <PDF français> <PDF anglais>` puis `python scripts/import-card-images-en.py <PDF anglais>`.
@@ -50,7 +50,7 @@ Variables d'environnement (toutes facultatives) :
 
 ## Hors ligne et installation
 
-`public/sw.js` précharge les pages d'accueil et de règles (FR et EN), le code de l'application et les miniatures, puis met en cache les images pleine taille et l'audio à l'usage (plafond de 450 entrées). Après un changement de la logique du service worker, incrémenter `VERSION` en tête du fichier.
+`public/sw.js` précharge les pages d'accueil et de règles (FR et EN), le code de l'application et les miniatures de la langue visitée, puis met en cache les images pleine taille et l'audio à l'usage (plafond de 450 entrées). Après un changement de la logique du service worker, incrémenter `VERSION` en tête du fichier.
 
 ## Déploiement
 

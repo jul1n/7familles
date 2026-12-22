@@ -77,13 +77,13 @@ function ThanksDialog({ lang, onClose }: { lang: Lang; onClose: () => void }) {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <a href={ARCHITECTES_URL} target="_blank" rel="noopener noreferrer" title="Les Architectes de l’Eau" className="group flex items-center gap-4 rounded-2xl border border-stone-200 bg-white p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#1b5d78] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b5d78]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset("/logos/architectes-de-leau-castor.png")} alt="" className="h-16 w-16 shrink-0 object-contain transition duration-200 group-hover:scale-105" />
+                <img src={asset("/logos/architectes-de-leau-castor.png")} alt="" loading="lazy" className="h-16 w-16 shrink-0 object-contain transition duration-200 group-hover:scale-105" />
                 <span><strong className="block text-sm">Les Architectes de l’Eau</strong><span className="mt-1 block text-xs text-stone-600">{fr ? "Découvrir Les Architectes de l’Eau" : "Meet Les Architectes de l’Eau"}</span><span className="sr-only">{fr ? " (nouvel onglet)" : " (new tab)"}</span></span>
               </a>
               <AgencyCredit placement="top" align="center" lang={lang} block>
                 <div className="group flex items-center gap-4 rounded-2xl border border-stone-200 bg-white p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#1b5d78] hover:shadow-md">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset("/logos/hello-bim-bam-boum.png")} alt="" className="h-16 w-24 shrink-0 object-contain transition duration-200 group-hover:scale-105" />
+                  <img src={asset("/logos/hello-bim-bam-boum.png")} alt="" loading="lazy" className="h-16 w-24 shrink-0 object-contain transition duration-200 group-hover:scale-105" />
                   <span><strong className="block text-sm">{BIMBAMBOUM.name}</strong><span className="mt-1 block text-xs text-stone-600">{fr ? "Illustrations et design des cartes" : "Card illustrations and design"}</span><span className="sr-only">{fr ? " (Instagram, nouvel onglet)" : " (Instagram, new tab)"}</span></span>
                 </div>
               </AgencyCredit>
