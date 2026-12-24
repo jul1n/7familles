@@ -60,3 +60,7 @@ Variables d'environnement (toutes facultatives) :
 ## Qualité
 
 Audit du 6 octobre 2026 : sécurité, SEO, accessibilité, rapidité, mobile. Le rapport complet et son plan d'action sont dans `exports/AUDIT-2026-10-06.md`.
+
+## Licence
+
+Le code est sous [licence MIT](LICENSE). En sont exclus, et restent la propriété de leurs auteurs : les cartes, illustrations, textes et logos du CFBR, le design des cartes et les photographies créditées. Leur réutilisation demande l'accord des ayants droit.
