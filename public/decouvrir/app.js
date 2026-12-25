@@ -135,7 +135,7 @@ async function lancer() {
     const { creerScene } = await import("./scene.js");
     scene = await creerScene(hote, { ids: cartes.map((c) => c.id), calme: mouv.matches,
       surFamille: (k) => { if (demande !== null && k === demande) return repondre(); if (fam === famille(k)) return voir(k); choisirFamille(famille(k)); }, surPioche: piocher, surVue() {}, surChoix: ouvrirFiche });
-    racine.classList.add("en3d"); mode(); scene.choisir(courante);
+    racine.classList.add("en3d"); mode(); if (courante !== 38) scene.choisir(courante);
     addEventListener("scroll", avancer, { passive: true }); addEventListener("resize", () => { mesurer(); avancer(); }); new ResizeObserver(mesurer).observe(barre); mouv.addEventListener("change", mode);
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); scene.preparer(); } }).observe($("#e-familles"));
     montrer({ delai: 250, pas: 80 }); window.table7 = { scene, etat: () => ({ ...scene.etat(), moi: partie.mains.moi, tour: partie.tour, fam, demande, voulue: partie.voulue }) };
