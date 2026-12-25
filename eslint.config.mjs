@@ -22,6 +22,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Page de présentation : JavaScript simple, livré avec Three.js
+    "public/decouvrir/**",
   ]),
 ]);
 

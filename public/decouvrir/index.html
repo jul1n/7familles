@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 familles des barrages : 42 cartes à découvrir en ligne</title>
+<meta property="og:url" content="https://jul1n.github.io/7familles/decouvrir/">
+<link rel="canonical" href="https://jul1n.github.io/7familles/decouvrir/">
+<meta name="description" content="Le jeu de 7 familles du CFBR sur les barrages, en ligne : 42 cartes, une fiche simple et une narration pour chacune, et un quiz. En français et en anglais.">
+<meta name="theme-color" content="#f7f5f0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Comprenez les barrages en 42 cartes">
+<meta property="og:description" content="Un jeu de 7 familles à explorer en ligne : fiches simples, narration audio et quiz.">
+<meta property="og:image" content="https://jul1n.github.io/7familles/decouvrir/partage.png">
+<meta property="og:image:alt" content="Sept cartes en éventail, une par famille, sur le thème des barrages">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("vitrine-7familles-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="large">
+  <a class="marque" href="#contenu"><img src="favicon.svg" alt="" width="38" height="38"><span>7 familles des barrages</span></a>
+  <button class="outil" id="theme" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg><span>Thème sombre</span></button>
+</header>
+<main id="contenu">
+  <div class="large ouverture">
+    <h1>Comprenez les barrages en 42&nbsp;cartes</h1>
+    <div>
+      <p>Le jeu de 7&nbsp;familles du Comité français des barrages et réservoirs (CFBR), en ligne. Chaque carte a une fiche écrite simplement et une narration à écouter.</p>
+      <div class="actions"><a class="bouton" href="https://jul1n.github.io/7familles/">Essayer 7 familles</a><a class="outil" href="https://github.com/jul1n/7familles">Voir le code</a></div>
+    </div>
+  </div>
+
+  <div class="table"><div id="plateau"><img src="repli.svg" alt="Sept cartes en éventail, une par famille : métiers, usages, composants, types d’ouvrages, monde, France et histoire." width="804" height="290"><canvas id="image2d" width="500" height="700" aria-hidden="true" hidden></canvas></div></div>
+
+  <div class="large" id="demande" hidden>
+    <div>
+      <h2 class="sr">Demander une carte</h2>
+      <p id="phrase" aria-live="polite"></p>
+      <div class="puces" id="choix-familles" role="group" aria-label="Familles"></div>
+      <div class="puces" id="choix-cartes" role="group" aria-label="Cartes" hidden></div>
+      <div class="actions">
+        <button class="bouton second" id="suivante" type="button">Carte suivante</button>
+        <button class="bouton second" id="retour" type="button">Toutes les familles</button>
+        <button class="bouton second" id="boite" type="button">Ouvrir la boîte</button>
+      </div>
+      <p class="aide" id="aide">Dans la scène : touchez une famille, puis une carte. Au clavier : flèches pour viser, Entrée pour ouvrir ou retourner, Échap pour revenir.</p>
+    </div>
+    <div class="fiche vide" id="fiche"></div>
+  </div>
+
+  <section class="papier" aria-labelledby="t-quiz">
+    <div class="large quiz">
+      <div>
+        <h2 id="t-quiz">Essayez cinq questions du quiz</h2>
+        <p class="chapeau">C’est un extrait : le site en compte 84, deux par carte. Ici, rien n’est enregistré.</p>
+      </div>
+      <div>
+        <div id="quiz-jeu" hidden></div>
+        <ol id="questions">
+<li data-carte="metiers-expert-securite" data-choix="Le nombre de poissons|De combien le mur se déplace|La force du vent|La température de l’eau"><p class="q">Que montre le pendule, ce long fil tendu dans le barrage ?</p><details><summary>Voir la réponse</summary><p>De combien le mur se déplace</p></details></li>
+<li data-carte="usages-transport" data-choix="Le bief|Le batardeau|L’écluse|La péniche"><p class="q">Comment s’appelle l’« ascenseur à bateaux » qui fonctionne avec l’eau ?</p><details><summary>Voir la réponse</summary><p>L’écluse</p></details></li>
+<li data-carte="composants-evacuateur" data-choix="Le coursier|La vanne|Le seuil|Le dissipateur d’énergie"><p class="q">Comment s’appelle le « toboggan » en béton de l’évacuateur ?</p><details><summary>Voir la réponse</summary><p>Le coursier</p></details></li>
+<li data-carte="types-barrage-voute" data-choix="En l’évacuant par un tunnel|Par son seul poids|Grâce à un cœur d’argile|En la transmettant aux falaises de chaque côté"><p class="q">Comment un barrage voûte résiste-t-il à la poussée de l’eau ?</p><details><summary>Voir la réponse</summary><p>En la transmettant aux falaises de chaque côté</p></details></li>
+<li data-carte="temps-canal-du-midi" data-choix="Vauban|Pierre-Paul Riquet|François Zola|Ferdinand de Lesseps"><p class="q">Qui a imaginé le canal du Midi ?</p><details><summary>Voir la réponse</summary><p>Pierre-Paul Riquet</p></details></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="large" aria-labelledby="t-contenu">
+    <h2 id="t-contenu">Ce que vous trouverez dans le site</h2>
+    <dl class="contenu">
+      <div><dt>Une fiche simple pour chaque carte</dt><dd>Les 42 fiches suivent le même plan : en bref, comment ça marche, à retenir, les mots à connaître, pour aller plus loin. <a href="https://jul1n.github.io/7familles/carte/types-barrage-voute/">Lire la fiche du barrage voûte</a></dd></div>
+      <div><dt>Une narration à écouter, en deux langues</dt><dd>Chaque carte a son enregistrement en français et en anglais, et tout le site existe dans les deux langues. <a href="https://jul1n.github.io/7familles/en/" hreflang="en">Ouvrir la version anglaise</a></dd></div>
+      <div><dt>Un quiz de 84 questions</dt><dd>Par série de cinq, sur toutes les familles ou sur une seule. On peut aussi imprimer dix quiz avec leurs réponses, pour la maison ou la classe.</dd></div>
+      <div><dt>Les règles et un dossier à imprimer</dt><dd>Le jeu de cartes se joue de 2 à 4, à partir de 4 ans, en 15 à 20 minutes. Le site donne les règles et un dossier avec une page par carte. <a href="https://jul1n.github.io/7familles/regles/">Lire les règles</a></dd></div>
+      <div><dt>Une version sans 3D</dt><dd>Sur téléphone, sans WebGL ou si vous avez demandé moins d’animations, les 42 cartes s’affichent à plat, en mosaïque.</dd></div>
+    </dl>
+  </section>
+
+  <section class="papier" id="cartes" aria-labelledby="t-cartes">
+    <div class="large">
+      <h2 id="t-cartes">Les 42 cartes</h2>
+      <p class="chapeau">Les textes viennent du site. Chaque titre mène à la fiche complète.</p>
+      <div class="familles">
+<details class="f-metiers" data-id="metiers" data-nom="Métiers">
+<summary><h3>Métiers</h3><span>Les femmes et les hommes qui conçoivent, bâtissent et surveillent les barrages.</span></summary>
+<ol>
+<li data-id="metiers-proprietaire"><h4><a href="https://jul1n.github.io/7familles/carte/metiers-proprietaire/">Propriétaire</a></h4><p class="phrase">Il paie la construction du barrage, puis s’en occupe toute sa vie : entretien, surveillance, sécurité.</p><p class="bref">Le propriétaire, c’est le <strong>gardien du barrage</strong>. Comme le propriétaire d’une maison, il paie pour qu’elle tienne debout et soit en bon état. Sauf que sa « maison » retient des millions de litres d’eau !</p></li>
+<li data-id="metiers-conceptrice"><h4><a href="https://jul1n.github.io/7familles/carte/metiers-conceptrice/">Conceptrice</a></h4><p class="phrase">Elle invente la forme du barrage et fait tous les calculs pour qu’il résiste à l’eau et au terrain.</p><p class="bref">La conceptrice est <strong>l’architecte-ingénieure</strong> du barrage. Avant la première pelleteuse, elle dessine le barrage et vérifie, avec des maths et des ordinateurs, qu’il respecte les règles de sécurité avec de grandes marges.</p></li>
+<li data-id="metiers-constructeur"><h4><a href="https://jul1n.github.io/7familles/carte/metiers-constructeur/">Constructeur</a></h4><p class="phrase">Il fait sortir le barrage de terre en suivant les plans, avec des centaines de personnes et des machines géantes.</p><p class="bref">Le constructeur est le <strong>chef de chantier géant</strong>. Il transforme les plans en vrai barrage, parfois en haute montagne, dans des gorges étroites ou au milieu d’un fleuve. Des centaines de personnes travaillent avec lui.</p></li>
+<li data-id="metiers-expert-securite"><h4><a href="https://jul1n.github.io/7familles/carte/metiers-expert-securite/">Expert sécurité</a></h4><p class="phrase">Il surveille la santé du barrage, comme un médecin, pour repérer le moindre problème très tôt.</p><p class="bref">L’expert sécurité est le <strong>médecin du barrage</strong>. Il l’écoute, le mesure et le surveille, jour et nuit, pour repérer un tout petit problème bien avant qu’il devienne grave. Ce travail s’appelle l’<strong>auscultation</strong>.</p></li>
+<li data-id="metiers-hydrologue"><h4><a href="https://jul1n.github.io/7familles/carte/metiers-hydrologue/">Hydrologue</a></h4><p class="phrase">Elle étudie la pluie, les rivières et les crues pour savoir combien d’eau arrive, et quand.</p><p class="bref">L’hydrologue est <strong>la scientifique du voyage de l’eau</strong>. Elle suit l’eau depuis la pluie ou la neige jusqu’à la rivière, pour prévoir les crues (trop d’eau) et les sécheresses (pas assez).</p></li>
+<li data-id="metiers-geologue"><h4><a href="https://jul1n.github.io/7familles/carte/metiers-geologue/">Géologue</a></h4><p class="phrase">Avant le chantier, elle étudie les roches et le sol pour vérifier que le terrain est assez solide.</p><p class="bref">Un barrage ne vaut que ce que vaut le sol sur lequel il repose ! La géologue est <strong>la spécialiste des roches</strong>. Elle explore le sous-sol de la vallée pour être sûre qu’il ne cédera pas, et qu’il ne laissera pas fuir l’eau.</p></li>
+</ol>
+</details>
+<details class="f-usages" data-id="usages" data-nom="Usages">
+<summary><h3>Usages</h3><span>De l’eau potable à la production électrique, les multiples missions indispensables des retenues.</span></summary>
+<ol>
+<li data-id="usages-eau-potable"><h4><a href="https://jul1n.github.io/7familles/carte/usages-eau-potable/">Eau potable</a></h4><p class="phrase">Les barrages gardent de l’eau qu’on nettoie ensuite pour qu’elle soit bonne à boire, à cuisiner et pour se laver.</p><p class="bref">Quand tu ouvres le robinet, d’où vient l’eau ? Parfois d’un barrage ! Ces grands lacs sont comme des <strong>châteaux d’eau géants</strong>. Ils gardent de l’eau en réserve, même après des mois sans pluie.</p></li>
+<li data-id="usages-hydroelectricite"><h4><a href="https://jul1n.github.io/7familles/carte/usages-hydroelectricite/">Hydroélectricité</a></h4><p class="phrase">L’eau du barrage fait tourner des turbines qui fabriquent de l’électricité, pour s’éclairer, se chauffer et se déplacer.</p><p class="bref">Le mot est long, mais l’idée est simple : « hydro » veut dire <em>eau</em>. L’hydroélectricité, c’est de l’<strong>électricité fabriquée avec de l’eau qui tombe</strong>. C’est la première source d’électricité renouvelable du monde (une énergie qui ne s’épuise pas).</p></li>
+<li data-id="usages-irrigation"><h4><a href="https://jul1n.github.io/7familles/carte/usages-irrigation/">Irrigation</a></h4><p class="phrase">Les barrages gardent l’eau pour arroser les champs et permettre aux plantes de pousser, même en été.</p><p class="bref">Sans eau, les plantes ne poussent pas ! L’<strong>irrigation</strong>, c’est apporter de l’eau aux champs, aux vergers et aux potagers. Les barrages mettent de côté l’eau de la pluie et de la neige de l’hiver, pour la donner aux cultures en été.</p></li>
+<li data-id="usages-regulation-debit"><h4><a href="https://jul1n.github.io/7familles/carte/usages-regulation-debit/">Régulation du débit</a></h4><p class="phrase">Le barrage garde ou lâche de l’eau pour éviter les inondations et pour que la rivière ne s’assèche pas.</p><p class="bref">Le <strong>débit</strong>, c’est la quantité d’eau qui passe dans la rivière. Il n’est jamais tout à fait pareil : parfois la rivière déborde, parfois elle est presque à sec. Le barrage joue le rôle de <strong>robinet géant</strong> pour calmer tout ça.</p></li>
+<li data-id="usages-transport"><h4><a href="https://jul1n.github.io/7familles/carte/usages-transport/">Transport</a></h4><p class="phrase">Grâce aux barrages et aux écluses, les bateaux peuvent naviguer sur les rivières et les fleuves.</p><p class="bref">Un fleuve sauvage a des courants forts et des endroits trop peu profonds pour les bateaux. Les barrages et les canaux le transforment en <strong>autoroute sur l’eau</strong>, où des péniches transportent d’énormes chargements en consommant peu d’énergie.</p></li>
+<li data-id="usages-tourisme"><h4><a href="https://jul1n.github.io/7familles/carte/usages-tourisme/">Tourisme</a></h4><p class="phrase">Les lacs de barrage attirent des visiteurs qui viennent s’amuser et admirer les paysages.</p><p class="bref">En retenant l’eau au creux d’une vallée, certains barrages créent un <strong>grand lac</strong> devenu un site touristique : on s’y baigne, on y fait du bateau, on s’y promène.</p></li>
+</ol>
+</details>
+<details class="f-composants" data-id="composants" data-nom="Composants">
+<summary><h3>Composants</h3><span>Les éléments anatomiques essentiels assurant le fonctionnement et la sécurité de l’ouvrage.</span></summary>
+<ol>
+<li data-id="composants-corps"><h4><a href="https://jul1n.github.io/7familles/carte/composants-corps/">Corps</a></h4><p class="phrase">C’est le grand mur du barrage : il retient toute l’eau du lac et reporte la poussée sur le sol ou sur les falaises.</p><p class="bref">Le corps, c’est <strong>le mur principal</strong> du barrage, celui qu’on voit en travers de la vallée. Qu’il soit en béton ou en terre et en pierres, son travail est simple : <strong>tenir bon</strong> face à l’énorme poussée de l’eau.</p></li>
+<li data-id="composants-evacuateur"><h4><a href="https://jul1n.github.io/7familles/carte/composants-evacuateur/">Évacuateur</a></h4><p class="phrase">Il laisse passer l’eau en trop pour que le lac ne déborde pas par-dessus le barrage.</p><p class="bref">L’évacuateur de crues est la <strong>soupape de sécurité</strong> du barrage, comme le trop-plein d’une baignoire. Quand une très grosse crue arrive, il laisse partir l’eau en trop, pour éviter qu’elle passe par-dessus le barrage.</p></li>
+<li data-id="composants-fondation"><h4><a href="https://jul1n.github.io/7familles/carte/composants-fondation/">Fondation</a></h4><p class="phrase">Le terrain sur lequel s’appuie le barrage : il le tient debout et transmet son poids à la roche.</p><p class="bref">La fondation, c’est la <strong>racine cachée</strong> du barrage. Enfoncée dans le lit de la rivière et dans les flancs de la montagne, elle supporte le poids du barrage et la poussée du lac.</p></li>
+<li data-id="composants-prise-deau"><h4><a href="https://jul1n.github.io/7familles/carte/composants-prise-deau/">Prise d’eau</a></h4><p class="phrase">Elle prélève l’eau du lac pour l’envoyer là où on en a besoin. La vidange de fond, à côté, permet de baisser le niveau du lac.</p><p class="bref">La prise d’eau est le <strong>robinet du barrage</strong>. C’est la grande entrée par laquelle l’eau du lac part vers les turbines, les canaux d’arrosage ou les usines d’eau potable.</p></li>
+<li data-id="composants-capteurs"><h4><a href="https://jul1n.github.io/7familles/carte/composants-capteurs/">Capteurs</a></h4><p class="phrase">Ils mesurent les mouvements, la pression de l’eau et les fuites pour surveiller la santé du barrage.</p><p class="bref">Les capteurs sont les <strong>sens du barrage</strong>. Cachés dans le béton et la roche, des centaines d’instruments mesurent jour et nuit les moindres mouvements, la pression de l’eau et les vibrations du sol.</p></li>
+<li data-id="composants-riviere"><h4><a href="https://jul1n.github.io/7familles/carte/composants-riviere/">Rivière</a></h4><p class="phrase">Elle apporte l’eau au lac, puis continue son chemin après le barrage : il faut la protéger, ainsi que ceux qui y vivent.</p><p class="bref">Un barrage ne supprime pas la rivière : il <strong>vit avec elle</strong> ! La rivière apporte l’eau (et du sable) jusqu’au lac, puis continue sa route derrière le barrage. Les animaux et les plantes qui y vivent doivent être protégés.</p></li>
+</ol>
+</details>
+<details class="f-types-ouvrages" data-id="types-ouvrages" data-nom="Types d’ouvrages">
+<summary><h3>Types d’ouvrages</h3><span>Remblai, poids, voûte, canaux ou STEP : les architectures adaptées à chaque vallée.</span></summary>
+<ol>
+<li data-id="types-barrage-remblai" data-lieu="Barrage du Mont-Cenis"><h4><a href="https://jul1n.github.io/7familles/carte/types-barrage-remblai/">Barrage en remblai</a></h4><p class="phrase">Il est fait de terre et de roches tassées : une grosse « colline » qui retient l’eau.</p><p class="bref">Le barrage en remblai ressemble à <strong>une montagne construite par les humains</strong>. Il est fait de terre ou de pierres empilées, avec des pentes douces. C’est le type de barrage le plus répandu au monde, car il s’adapte à presque toutes les vallées.</p></li>
+<li data-id="types-barrage-poids" data-lieu="Barrage du Moulin Neuf"><h4><a href="https://jul1n.github.io/7familles/carte/types-barrage-poids/">Barrage poids</a></h4><p class="phrase">Un mur de béton ou de pierre : c’est son énorme poids qui l’empêche d’être poussé par l’eau.</p><p class="bref">Le barrage poids est <strong>le champion de la force brute</strong>. C’est un mur de béton ou de pierre si lourd qu’il résiste surtout grâce à son poids, avec l’aide de sa fondation, sans glisser ni basculer sous la poussée de l’eau.</p></li>
+<li data-id="types-barrage-voute" data-lieu="Barrage de Quinson"><h4><a href="https://jul1n.github.io/7familles/carte/types-barrage-voute/">Barrage voûte</a></h4><p class="phrase">Sa forme courbée lui permet de retenir l’eau en s’appuyant sur les falaises de chaque côté.</p><p class="bref">Le barrage voûte est un barrage <strong>courbé</strong> vers le lac, comme un arc. Il ne résiste pas surtout par son poids, mais en <strong>transmettant la poussée de l’eau aux falaises</strong> de chaque côté de la vallée.</p></li>
+<li data-id="types-canaux" data-lieu="Canal d’Ille et Rance"><h4><a href="https://jul1n.github.io/7familles/carte/types-canaux/">Canaux</a></h4><p class="phrase">Des rivières creusées par les humains pour amener l’eau d’un endroit à un autre et faire naviguer les bateaux.</p><p class="bref">Un canal, c’est une <strong>rivière fabriquée par les humains</strong>. On le creuse à travers plaines et collines pour transporter des marchandises, apporter de l’eau aux villes ou irriguer les champs.</p></li>
+<li data-id="types-digue-protection" data-lieu="Digue du Doménon"><h4><a href="https://jul1n.github.io/7familles/carte/types-digue-protection/">Digue de protection</a></h4><p class="phrase">Une longue construction qui protège les habitants et les terres contre les inondations.</p><p class="bref">Un barrage barre la rivière pour faire un lac. Une digue, elle, est <strong>un long mur qui longe la rivière ou la mer</strong>, parfois sur des kilomètres, pour empêcher l’eau d’inonder les villes et les champs.</p></li>
+<li data-id="types-step" data-court="STEP" data-lieu="STEP de Revin"><h4><a href="https://jul1n.github.io/7familles/carte/types-step/">Station de transfert d’énergie par pompage (STEP)</a></h4><p class="phrase">Elle pompe l’eau vers le haut quand il y a trop d’électricité, puis la fait redescendre pour en produire quand il en manque.</p><p class="bref">STEP veut dire <strong>Station de Transfert d’Énergie par Pompage</strong>. C’est comme <strong>une batterie géante</strong> : on y stocke de l’électricité sous forme d’eau en hauteur, et on la récupère quand on en a besoin.</p></li>
+</ol>
+</details>
+<details class="f-dans-le-monde" data-id="dans-le-monde" data-nom="Dans le monde">
+<summary><h3>Dans le monde</h3><span>Les géants de l’hydroélectricité et des voies navigables à l’échelle planétaire.</span></summary>
+<ol>
+<li data-id="monde-itaipu" data-lieu="Brésil – Paraguay"><h4><a href="https://jul1n.github.io/7familles/carte/monde-itaipu/">Barrage d’Itaipu</a></h4><p class="phrase">Construit sur le fleuve Paraná, il produit de l’électricité pour le Brésil et le Paraguay, qui se le partagent.</p><p class="bref">Itaipu est construit sur le fleuve Paraná, <strong>à la frontière du Brésil et du Paraguay</strong>, deux pays qui l’ont bâti ensemble. C’est l’un des <strong>plus gros producteurs d’électricité du monde</strong>, grâce à ses 20 énormes turbines.</p></li>
+<li data-id="monde-canal-suez" data-lieu="Égypte"><h4><a href="https://jul1n.github.io/7familles/carte/monde-canal-suez/">Canal de Suez</a></h4><p class="phrase">Il permet aux bateaux de passer de la Méditerranée à la mer Rouge, sans faire tout le tour de l’Afrique.</p><p class="bref">Creusé en plein désert, entre l’Afrique et l’Asie, le canal de Suez est un <strong>raccourci géant</strong> entre la mer Méditerranée et la mer Rouge. Sans lui, les bateaux devraient faire le tour de l’Afrique : plus de <strong>7 000 km</strong> en plus !</p></li>
+<li data-id="monde-grande-dixence" data-lieu="Suisse"><h4><a href="https://jul1n.github.io/7familles/carte/monde-grande-dixence/">Barrage de la Grande-Dixence</a></h4><p class="phrase">Il retient l’eau des montagnes suisses pour produire de l’électricité dans des centrales.</p><p class="bref">À 2 365 mètres d’altitude, dans les Alpes suisses, la Grande-Dixence est <strong>le plus haut barrage poids du monde</strong>. Ce mur de béton gigantesque retient la fonte de dizaines de glaciers.</p></li>
+<li data-id="monde-kariba" data-lieu="Zambie – Zimbabwe"><h4><a href="https://jul1n.github.io/7familles/carte/monde-kariba/">Barrage Kariba</a></h4><p class="phrase">Il forme un immense lac en retenant le fleuve Zambèze, entre la Zambie et le Zimbabwe.</p><p class="bref">Construit dans les années 1950 sur le fleuve Zambèze, en Afrique, Kariba a donné naissance à l’un des <strong>plus grands lacs artificiels du monde</strong>, souvent cité parmi les premiers par volume d’eau. Le barrage est une grande voûte, conçue par les ingénieurs Coyne et Bellier, sous l’impulsion d’André Coyne.</p></li>
+<li data-id="monde-trois-gorges" data-lieu="Chine"><h4><a href="https://jul1n.github.io/7familles/carte/monde-trois-gorges/">Barrage des Trois-Gorges</a></h4><p class="phrase">Sur le fleuve Yangtsé, c’est la centrale hydroélectrique la plus puissante du monde.</p><p class="bref">Sur le Yangtsé, le plus long fleuve de Chine, le barrage des Trois-Gorges est <strong>la centrale hydroélectrique la plus puissante du monde</strong>, avec 22,5 GW installés (1 GW = 1 milliard de watts). C’est l’un des plus grands chantiers jamais réalisés.</p></li>
+<li data-id="monde-hoover-dam" data-lieu="États-Unis"><h4><a href="https://jul1n.github.io/7familles/carte/monde-hoover-dam/">Hoover Dam</a></h4><p class="phrase">Il retient le fleuve Colorado pour produire de l’électricité et distribuer l’eau dans toute la région.</p><p class="bref">Dans un canyon, à la frontière du Nevada et de l’Arizona, le Hoover Dam est l’un des plus <strong>célèbres barrages du monde</strong>. Il a été construit dans les années 1930, pendant une période difficile pour les États-Unis (la « Grande Dépression »). Ce grand chantier public a fait travailler des milliers de personnes et a créé une infrastructure majeure pour l’Ouest américain.</p></li>
+</ol>
+</details>
+<details class="f-en-france" data-id="en-france" data-nom="En France">
+<summary><h3>En France</h3><span>Les chefs-d’œuvre du patrimoine hydraulique français métropolitain et d’outre-mer.</span></summary>
+<ol>
+<li data-id="france-serre-poncon" data-lieu="Provence-Alpes-Côte d’Azur"><h4><a href="https://jul1n.github.io/7familles/carte/france-serre-poncon/">Barrage de Serre-Ponçon</a></h4><p class="phrase">Un barrage aux nombreux usages : il forme un lac touristique, produit de l’électricité, irrigue les champs et calme la Durance.</p><p class="bref">À la rencontre de la Durance et de l’Ubaye, Serre-Ponçon est un <strong>ouvrage majeur du système de la Durance</strong>. Avant lui, la Durance était surnommée le « troisième fléau de la Provence », à cause de ses crues. Aujourd’hui, ce barrage en terre sert à produire de l’électricité, à irriguer, à fournir de l’eau et au tourisme.</p></li>
+<li data-id="france-migouelou" data-lieu="Occitanie (Hautes-Pyrénées)"><h4><a href="https://jul1n.github.io/7familles/carte/france-migouelou/">Barrage de Migouélou</a></h4><p class="phrase">Il retient l’eau des montagnes dans les Pyrénées pour produire de l’électricité dans des centrales.</p><p class="bref">À <strong>2 278 mètres d’altitude</strong>, dans le Parc national des Pyrénées, Migouélou est un barrage de haute montagne très original. Il est fait de <strong>neuf petites voûtes en béton</strong> qui suivent la forme du terrain.</p></li>
+<li data-id="france-rance" data-lieu="Bretagne (Ille-et-Vilaine)"><h4><a href="https://jul1n.github.io/7familles/carte/france-rance/">Barrage de la Rance</a></h4><p class="phrase">Entre Saint-Malo et Dinard, il utilise le mouvement des marées pour produire de l’électricité.</p><p class="bref">Entre Saint-Malo et Dinard, l’usine de la Rance a été la <strong>première usine marémotrice du monde</strong> à produire de l’électricité à grande échelle. Elle utilise la force des <strong>marées</strong>, c’est-à-dire de la mer qui monte et qui descend, à cause de l’attraction de la Lune et du Soleil.</p></li>
+<li data-id="france-canal-alsace" data-lieu="Grand Est"><h4><a href="https://jul1n.github.io/7familles/carte/france-canal-alsace/">Grand Canal d’Alsace</a></h4><p class="phrase">Il permet de naviguer sur le Rhin entre Bâle et Strasbourg et de produire de l’électricité.</p><p class="bref">Le Grand Canal d’Alsace est un <strong>canal d’environ 50 kilomètres</strong> qui longe le Rhin, de Kembs à Vogelgrun. Il fait partie de la voie navigable entre Bâle et Strasbourg. Il sert à la fois à <strong>faire naviguer des bateaux</strong> et à <strong>produire de l’électricité</strong>.</p></li>
+<li data-id="france-levees-loire" data-lieu="Centre-Val de Loire &amp; Pays de la Loire"><h4><a href="https://jul1n.github.io/7familles/carte/france-levees-loire/">Levées de la Loire</a></h4><p class="phrase">Construites le long de la Loire, ces digues protègent les villes et les maisons contre les inondations.</p><p class="bref">Sur plus de <strong>600 kilomètres</strong>, les levées de la Loire longent le « fleuve royal ». Ces digues, commencées au Moyen Âge, protègent des centaines de villes et villages contre les crues.</p></li>
+<li data-id="france-takamaka" data-lieu="La Réunion"><h4><a href="https://jul1n.github.io/7familles/carte/france-takamaka/">Barrage de Takamaka</a></h4><p class="phrase">Il utilise l’eau des montagnes pour produire de l’électricité dans une centrale cachée sous terre.</p><p class="bref">Sur l’île de La Réunion, dans l’océan Indien, Takamaka est un site hydroélectrique spectaculaire, au fond d’un <strong>canyon tropical</strong>. Sa centrale est cachée <strong>sous 300 mètres de roche volcanique</strong>, pour résister aux cyclones.</p></li>
+</ol>
+</details>
+<details class="f-dans-le-temps" data-id="dans-le-temps" data-nom="Dans le temps">
+<summary><h3>Dans le temps</h3><span>2000 ans d’histoire hydraulique : de l’Antiquité romaine aux canaux du XXIe siècle.</span></summary>
+<ol>
+<li data-id="temps-pont-du-gard" data-lieu="Occitanie (Gard), Ier siècle après J.-C."><h4><a href="https://jul1n.github.io/7familles/carte/temps-pont-du-gard/">Pont du Gard</a></h4><p class="phrase">Construit par les Romains il y a 2 000 ans, il portait le canal qui amenait l’eau d’Uzès à Nîmes sur 50 km.</p><p class="bref">Le Pont du Gard a <strong>2 000 ans</strong> ! Construit par les Romains, c’est <strong>le plus haut pont-aqueduc romain du monde</strong>. Un <em>aqueduc</em>, c’est un ouvrage qui transporte de l’eau, parfois sur des dizaines de kilomètres. Le Pont du Gard en est la partie qui franchit la rivière : un <em>pont-aqueduc</em>. Il est classé par l’UNESCO, la liste des trésors à protéger pour tous les humains.</p></li>
+<li data-id="temps-canal-du-midi" data-lieu="Occitanie, 1667 – 1681"><h4><a href="https://jul1n.github.io/7familles/carte/temps-canal-du-midi/">Canal du Midi</a></h4><p class="phrase">Construit au XVIIe siècle, il relie la Garonne à la Méditerranée sur 240 km, grâce au lac de Saint-Ferréol.</p><p class="bref">Le canal du Midi relie Toulouse à la mer Méditerranée sur <strong>240 kilomètres</strong>. Il a été imaginé par <strong>Pierre-Paul Riquet</strong> au temps de Louis XIV. Son secret : un <strong>grand lac-réservoir</strong>, Saint-Ferréol, retenu par l’un des plus anciens grands barrages encore en service en France.</p></li>
+<li data-id="temps-barrage-zola" data-lieu="Le Tholonet (Aix-en-Provence), 1847 – 1854"><h4><a href="https://jul1n.github.io/7familles/carte/temps-barrage-zola/">Barrage Zola</a></h4><p class="phrase">Construit au XIXe siècle, c’est l’un des tout premiers barrages en forme de voûte calculés scientifiquement.</p><p class="bref">Au pied de la montagne Sainte-Victoire, près d’Aix-en-Provence, le barrage Zola est un <strong>monument de l’histoire des barrages</strong>. Il a été conçu par l’ingénieur <strong>François Zola</strong>, le père de l’écrivain Émile Zola. C’est l’un des <strong>premiers barrages voûtes calculés avec les mathématiques</strong>.</p></li>
+<li data-id="temps-barrage-dardennes" data-lieu="Le Revest-les-Eaux (Var), 1910 – 1912"><h4><a href="https://jul1n.github.io/7familles/carte/temps-barrage-dardennes/">Barrage de Dardennes</a></h4><p class="phrase">Près de Toulon, il stocke l’eau et contribue à l’alimentation en eau potable de la ville.</p><p class="bref">Au pied du Mont Caume, au Revest-les-Eaux, le barrage de Dardennes est le <strong>château d’eau centenaire de Toulon</strong>. Construit juste avant la Première Guerre mondiale, il contribue encore à l’alimentation en eau potable de Toulon et de son territoire.</p></li>
+<li data-id="temps-barrage-rizzanese" data-lieu="Corse-du-Sud (Levie / Sorbollano), 2007 – 2012"><h4><a href="https://jul1n.github.io/7familles/carte/temps-barrage-rizzanese/">Barrage du Rizzanese</a></h4><p class="phrase">Mis en service en 2013 en Corse, il produit de l’électricité pour tout le réseau de l’île.</p><p class="bref">Inauguré en 2013 en Corse-du-Sud, le barrage du Rizzanese est le <strong>plus puissant aménagement hydroélectrique de Corse</strong>. C’est l’un des derniers grands barrages construits en France.</p></li>
+<li data-id="temps-canal-seine-nord" data-lieu="Hauts-de-France, 2022 – 2032"><h4><a href="https://jul1n.github.io/7familles/carte/temps-canal-seine-nord/">Canal Seine Nord Europe</a></h4><p class="phrase">En construction, il reliera l’Oise au canal Dunkerque-Escaut pour faire circuler plus de bateaux.</p><p class="bref">Le canal Seine-Nord Europe est un <strong>très grand chantier fluvial</strong> de ce siècle en Europe. Long de <strong>107 kilomètres</strong>, il reliera Compiègne au canal Dunkerque-Escaut, et connectera la France à 20 000 km de voies d’eau du nord de l’Europe.</p></li>
+</ol>
+</details>
+      </div>
+    </div>
+  </section>
+
+  <section class="large limites" aria-labelledby="t-limites">
+    <h2 id="t-limites">À savoir avant d’essayer</h2>
+    <ul>
+      <li>On explore les cartes et on répond au quiz. Le site ne propose pas de partie contre l’ordinateur.</li>
+      <li>Les narrations se téléchargent à la première écoute : il faut alors une connexion.</li>
+      <li>Sur ordinateur, la vue 3D du site charge les images des 42 cartes. Avec une connexion lente, préférez la mosaïque.</li>
+      <li>Les dessins de cette page ont été faits pour elle et sont simplifiés. Le jeu a ses propres illustrations et photographies.</li>
+    </ul>
+  </section>
+
+  <section class="papier fin" aria-labelledby="t-fin">
+    <div class="large">
+      <h2 id="t-fin">À vous de piocher</h2>
+      <div class="actions"><a class="bouton" href="https://jul1n.github.io/7familles/">Essayer 7 familles</a><a class="outil" href="https://github.com/jul1n/7familles">Voir le code</a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="large">
+    <p>Page de présentation du projet 7familles. Ce n’est pas le site du CFBR. Aucune mesure d’audience ici ; votre choix de thème reste sur votre appareil.</p>
+    <p>Scène réalisée avec <a href="./vendor/LICENSE-three.txt">Three.js (licence MIT)</a>. Police <a href="LICENCE-geist.txt">Geist (licence OFL)</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
